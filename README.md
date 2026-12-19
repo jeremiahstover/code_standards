@@ -23,7 +23,8 @@ separate step, done afterwards.
 |---|---|
 | lua | [done](standards/lua/STANDARDS.md): 144 rules (65 core, 79 local) |
 | musl | [done](standards/musl/STANDARDS.md): 148 rules (67 core, 81 local) |
-| curl, sqlite, redis, nginx, SDL, postgres | not started |
+| sqlite | [done](standards/sqlite/STANDARDS.md): 137 rules (100 core, 37 local) |
+| curl, redis, nginx, SDL, postgres | not started |
 
 ## Scope
 
