@@ -28,7 +28,8 @@ separate step, done afterwards.
 | curl | [done](standards/curl/STANDARDS.md): 120 rules (77 core, 43 local); libcurl's HTTP(S) path on Linux with OpenSSL |
 | nginx | [done](standards/nginx/STANDARDS.md): 126 rules (98 core, 28 local); the core (runtime, events, Unix layer, HTTP framework) on Linux |
 | redis | [done](standards/redis/STANDARDS.md): 154 rules (107 core, 47 local); the server core (event loop, clients, data structures and types, keyspace, persistence, replication) on Linux |
-| SDL, postgres | not started |
+| SDL | [done](standards/sdl/STANDARDS.md): 161 rules (83 core, 78 local); a chosen core (foundation, public headers, stdlib, threads and time, events, I/O and audio) on Linux, set out in [SCOPE.md](standards/sdl/SCOPE.md) |
+| postgres | not started |
 
 ## Scope
 

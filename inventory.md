@@ -54,8 +54,8 @@ without tests, vendored libraries, examples or build tooling.
   can be analysed one subsystem at a time.
 - **curl, sqlite, redis and nginx** each have a core of 150–185K lines. Each needs splitting by
   subsystem, but every subsystem is a unit that can be read whole.
-- **SDL** is mostly platform backends (`video/` alone is 209K). Its standards would come from the
-  core (`core/`, `events/`, `stdlib/`, the public API in `include/`) plus one or two backends picked
-  as samples.
+- **SDL** is mostly platform backends (`video/` alone is 209K). Its standards come from a chosen
+  core of about 63K lines of source plus the matching public headers, with audio as the one sample
+  of its driver model; `standards/sdl/SCOPE.md` sets it out.
 - **postgres** is about ten times Lua's size and more. Its standards need a chosen set of subsystems
   inside `backend/`, not an attempt to cover all of it.
