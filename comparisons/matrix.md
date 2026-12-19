@@ -1,0 +1,80 @@
+# Comparison matrix
+
+One table of principles against codebases. Each new standards set is compared by adding a column
+here, not by writing another prose comparison. The prose comparisons
+([lua-musl.md](lua-musl.md), [sqlite-musl.md](sqlite-musl.md), [sqlite-lua.md](sqlite-lua.md),
+[lua-musl-sqlite.md](lua-musl-sqlite.md)) explain how the first rows were found.
+
+## How to read and extend it
+
+- A cell names the rules in that codebase's set that hold the principle, by ID without the
+  codebase prefix. `(l)` marks a local rule; unmarked rules are core.
+- `✗ ID` means the set states the opposite, and `—` means the set has no rule either way.
+- To add a codebase, add a column and fill every row from its finished set alone. Then add rows
+  for any principle the new set shares with at least one other column. The **Held by** column
+  counts the codebases whose cell names rules, and the summary line under each table is updated.
+- Fill a column only from the finished `STANDARDS.md`, never from the source or another set, so
+  each set stays independent.
+
+## Principles
+
+| # | Principle | Lua | musl | SQLite | Held by |
+|---|---|---|---|---|---|
+| P01 | Errors change form once, at the public boundary | ERR-003, API-001 | ERR-001, ERR-002 | ERR-003, API-001 | 3 |
+| P02 | Callers get opaque handles, never the implementation's fields | API-002 | TYP-005 | MOD-003 | 3 |
+| P03 | A failed operation leaves the structure as it was | ERR-007, MEM-003 | ERR-004 | TST-013 (l) (tested after every fault) | 3 |
+| P04 | Ownership of an argument passes even when the call fails | ERR-006 | — | API-005 | 2 |
+| P05 | Overflow is ruled out before the arithmetic, by a guard that cannot overflow | LIM-003 | LIM-002 | LIM-004 | 3 |
+| P06 | Two-sided range checks are one unsigned comparison | LIM-004 | LIM-001 | — | 2 |
+| P07 | Every limit is named, fits its type, and says why | LIM-001, LIM-002 | LIM-003, LIM-006 | LIM-001, LIM-002 | 3 |
+| P08 | Data from outside the program is hostile and checked at every read | LIM-006 (l) | LIM-004 | LIM-005, LIM-007, INV-002 | 3 |
+| P09 | Input-driven recursion and loops have a cap | LIM-001 | LIM-005 (l) | LIM-006, CTL-003 | 3 |
+| P10 | Bytes are classified as unsigned values, never raw `char` | TYP-009 | TYP-001 | PRT-002 | 3 |
+| P11 | Platform differences arrive as capabilities with defaults; generic code never asks where it runs | PRT-001, PRT-003 | PRT-001, MAC-002 | MAC-002, PRT-003, PRT-004 | 3 |
+| P12 | Removing a feature leaves its call sites unchanged | MAC-006 (l) | MOD-002, MAC-001 | MAC-001 | 3 |
+| P13 | The code compiles in a strict standard dialect | PRT-006 | PRT-009 (l) | — | 2 |
+| P14 | Visibility is declared, and names show their layer | MOD-002, NAM-001 | API-019, NAM-001 | NAM-001, MOD-003 | 3 |
+| P15 | A fixed suffix states a variant's contract | NAM-003 | NAM-003 | NAM-003 | 3 |
+| P16 | Behaviour lives in one implementation; variants are thin wrappers | API-004, CTL-007 | API-001, NAM-002 | API-002, MOD-008 | 3 |
+| P17 | Published interfaces never break; old names stay as thin aliases | PRT-007 (l) | API-005, API-018 (l) | API-002, PRT-006 | 3 |
+| P18 | The host controls allocation through a replaceable entry point | MEM-001 | MEM-001 | MEM-001, MOD-002 | 3 |
+| P19 | An object and everything with its lifetime are one allocation | TYP-005 (l) | MEM-003 | MEM-002 | 3 |
+| P20 | Use fixed storage first and the heap only when it is outgrown | — | MEM-004 | PRF-002 | 2 |
+| P21 | Mutable state has one known home | STA-001 | STA-001, STA-002 | PRT-001 | 3 |
+| P22 | No lock is held across a call into foreign code, and re-entry is guarded | STA-002, STA-004 (l) | STA-006 (l) | STA-006 | 3 |
+| P23 | Lock ownership is written down and asserted | STA-002 | — | STA-001, STA-002 | 2 |
+| P24 | The common case is short and first; the rare case is out of line | PRF-001 | PRF-002 | PRF-001, PRF-003 | 3 |
+| P25 | The first error is latched and later operations do nothing | ERR-015 (l) | ERR-006 (l) | ERR-006 | 3 |
+| P26 | The error path doesn't need the resource that ran out | ERR-005 | ERR-011 (l) | API-007 | 3 |
+| P27 | Contracts are checked at compile time where possible | PRT-004 (l) | INV-003 | TYP-003, MAC-003 | 3 |
+| P28 | Numeric relationships between constants are asserted where code relies on them | INV-005 | INV-003 | INV-008 | 3 |
+| P29 | Unusual code cites its cause beside it | DOC-007 (l) | DOC-001, ERR-007 | DOC-006 | 3 |
+| P30 | An abandoned approach is recorded where someone would retry it | DOC-007 (l) | MAC-006 | DOC-010 | 3 |
+| P31 | Values handed back by callbacks and plugins are untrusted | LIM-009 (l) | — | LIM-009 | 2 |
+| P32 | Internal invariants are asserted, in debug builds only | INV-001 | ✗ INV-001 | INV-001, INV-007 | 2 |
+| P33 | API misuse is checked separately from internal assertions | INV-002 (l) | — | API-003 | 2 |
+| P34 | The test build comes from the same sources and is made harder: shrunk limits, forced rare paths | TST-001, TST-002, TST-004 | — | TST-003, TST-007 | 2 |
+| P35 | Failure is injected at every allocation in turn, and each must end cleanly | TST-006 (l) | — | TST-013 (l) | 2 |
+| P36 | Every function has a contract comment | DOC-002 | ✗ DOC-001 | DOC-002 | 2 |
+| P37 | Every struct field has a comment saying what it holds | DOC-006 | — | DOC-003 | 2 |
+| P38 | One cleanup exit per function, reached by `goto` | ✗ CTL-002 | CTL-001 | CTL-001 | 2 |
+
+Summary: 25 principles are held by all three codebases, and 13 by two.
+
+## Choices that differ
+
+Where codebases take different positions on the same question. Add a column per codebase as for
+the principles.
+
+| Question | Lua | musl | SQLite |
+|---|---|---|---|
+| How do errors travel? | Raised with `longjmp` to a protected call (ERR-001, ERR-002) | `errno` and return codes, as the standard says (ERR-001, ERR-002) | Return codes, plus a sticky out-of-memory flag (ERR-003) |
+| How is cleanup done? | By the unwinder and finalizers; never `goto` (CTL-002, ERR-006) | `goto` to tail labels (CTL-001) | `goto` to one cleanup label (CTL-001) |
+| What happens to an impossible state in release builds? | Harmless result (INV-004) | Immediate crash (INV-002) | Harmless result; `ALWAYS()`/`NEVER()` keep the branch (INV-001, INV-010) |
+| Is mutable global state allowed? | No (STA-001) | Yes, in one hidden struct (STA-001) | Yes, in per-module `SQLITE_WSD` structs (PRT-001) |
+| What is the unit of source? | Modules; can build as one file (MOD-006, l) | One public function per file (MOD-001) | Subsystem files, shipped amalgamated (MOD-006) |
+| How is the build configured? | One documented config header (PRT-002, l) | No `config.h`; make variables only (PRT-008, l) | Hundreds of omit/enable options (MAC-003) |
+| Where are the tests? | In the tree; test build through an injected header (TST-001) | Not in the tree | In the tree; seams built into the shipping code (TST-001 to TST-009) |
+| How much is commented? | A contract on every function (DOC-002) | Only what the code cannot show (DOC-001) | A contract on every function, plus requirement IDs (DOC-002, DOC-004) |
+| How is the parser written? | By hand, recursive descent (CTL-004, l) | — | Generated from a grammar (MOD-005) |
+| Size or speed by default? | Speed in the interpreter loop (PRF-003, l) | Size (PRF-001) | — |

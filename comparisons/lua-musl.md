@@ -3,7 +3,9 @@
 This compares the [Lua standards](../standards/lua/STANDARDS.md) (144 rules) with the
 [musl standards](../standards/musl/STANDARDS.md) (148 rules). The two sets were extracted
 independently, neither drawing on the other. This comparison is a separate step that works only
-from the finished sets.
+from the finished sets. See also [sqlite-musl.md](sqlite-musl.md), [sqlite-lua.md](sqlite-lua.md),
+the three-way [lua-musl-sqlite.md](lua-musl-sqlite.md), and [matrix.md](matrix.md), where later
+codebases are compared.
 
 Lua is an embeddable interpreter that reports errors with `longjmp`. musl is a system C library
 built for static linking. They differ in purpose, error model, build model and how they are
