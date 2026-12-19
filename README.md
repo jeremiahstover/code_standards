@@ -30,6 +30,7 @@ separate step, done afterwards.
 | redis | [done](standards/redis/STANDARDS.md): 154 rules (107 core, 47 local); the server core (event loop, clients, data structures and types, keyspace, persistence, replication) on Linux |
 | SDL | [done](standards/sdl/STANDARDS.md): 161 rules (83 core, 78 local); a chosen core (foundation, public headers, stdlib, threads and time, events, I/O and audio) on Linux, set out in [SCOPE.md](standards/sdl/SCOPE.md) |
 | postgres | [done](standards/postgres/STANDARDS.md): 157 rules (86 core, 71 local); the server's runtime infrastructure (memory and errors, data structures, function manager and caches, locks and shared memory, processes and configuration, portability) on Linux, set out in [SCOPE.md](standards/postgres/SCOPE.md), which also lists later passes |
+| postgres storage | [done](standards/postgres-storage/STANDARDS.md): 150 rules (98 core, 52 local); the storage engine and transactions (buffers and pages, files and async I/O, the write-ahead log, transactions, the heap, the B-tree, the access-method interfaces) on Linux, set out in [SCOPE.md](standards/postgres-storage/SCOPE.md) |
 
 ## Scope
 
