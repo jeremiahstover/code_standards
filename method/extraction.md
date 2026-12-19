@@ -22,6 +22,11 @@ set or applies knowledge of another codebase. Comparisons across sets are a sepa
 2. **Extract per area.** One reader per area, each in a fresh context, reads every file in its area
    in full and writes candidate rules in the schema, covering every concern it finds evidence for.
    Readers note where a pattern seems to reach beyond their area, but do not go and confirm it.
+   Where an area is too large or too repetitive to read whole (hundreds of variants of one
+   function, generated tables, very large imported files), the brief names a representative
+   sample to read in full; the reader states which files were sampled, and backs any claim about
+   "all" or "every" file with a search across the whole folder. The set's front matter records
+   which areas were sampled.
 3. **Map the merge.** From the candidates' titles, write a merge map: for each final rule, its ID,
    subject, provisional strength, and the candidates it combines. A rule several areas found becomes
    one rule with their evidence pooled; one found in three or more areas is a candidate for `core`.

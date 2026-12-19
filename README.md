@@ -21,7 +21,8 @@ separate step, done afterwards.
 | Codebase | Standards set |
 |---|---|
 | lua | [done](standards/lua/STANDARDS.md): 144 rules (65 core, 79 local) |
-| musl, curl, sqlite, redis, nginx, SDL, postgres | not started |
+| musl | [done](standards/musl/STANDARDS.md): 148 rules (67 core, 81 local) |
+| curl, sqlite, redis, nginx, SDL, postgres | not started |
 
 ## Scope
 
