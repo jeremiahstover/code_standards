@@ -12,7 +12,16 @@ separate step, done afterwards.
 | Path | Holds |
 |---|---|
 | `inventory.md` | Each codebase's size, the version analysed, and what counts as its core |
-| `standards/<codebase>/` | That codebase's standards set (not started) |
+| `method/rule-schema.md` | The rule format and the fixed list of concerns every set uses |
+| `method/extraction.md` | The extraction procedure, the same for every codebase |
+| `standards/<codebase>/STANDARDS.md` | That codebase's standards set |
+
+## Status
+
+| Codebase | Standards set |
+|---|---|
+| lua | [done](standards/lua/STANDARDS.md): 144 rules (65 core, 79 local) |
+| musl, curl, sqlite, redis, nginx, SDL, postgres | not started |
 
 ## Scope
 
