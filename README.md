@@ -15,6 +15,7 @@ separate step, done afterwards.
 | `method/rule-schema.md` | The rule format and the fixed list of concerns every set uses |
 | `method/extraction.md` | The extraction procedure, the same for every codebase |
 | `standards/<codebase>/STANDARDS.md` | That codebase's standards set |
+| `comparisons/` | Comparisons across finished sets, made only from the sets themselves |
 
 ## Status
 
