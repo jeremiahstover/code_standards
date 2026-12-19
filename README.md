@@ -32,6 +32,7 @@ separate step, done afterwards.
 | postgres | [done](standards/postgres/STANDARDS.md): 157 rules (86 core, 71 local); the server's runtime infrastructure (memory and errors, data structures, function manager and caches, locks and shared memory, processes and configuration, portability) on Linux, set out in [SCOPE.md](standards/postgres/SCOPE.md), which also lists later passes |
 | postgres storage | [done](standards/postgres-storage/STANDARDS.md): 150 rules (98 core, 52 local); the storage engine and transactions (buffers and pages, files and async I/O, the write-ahead log, transactions, the heap, the B-tree, the access-method interfaces) on Linux, set out in [SCOPE.md](standards/postgres-storage/SCOPE.md) |
 | postgres query | [done](standards/postgres-query/STANDARDS.md): 145 rules (78 core, 67 local); the query pipeline (parser and analysis, rewriter, executor framework, expression evaluation, executor nodes, planner, portals and utility dispatch) on Linux, set out in [SCOPE.md](standards/postgres-query/SCOPE.md) |
+| postgres client | [done](standards/postgres-client/STANDARDS.md): 152 rules (69 core, 83 local); the client side (libpq connections, protocol, authentication and TLS; psql; the shared frontend utilities) on Linux, set out in [SCOPE.md](standards/postgres-client/SCOPE.md) |
 
 ## Scope
 

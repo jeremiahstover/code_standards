@@ -5,7 +5,7 @@ loop is for nginx or redis. This set covers the **runtime infrastructure** of th
 layer every other subsystem is built on (memory, errors, the basic data structures, function calls
 and catalog caches, locks and shared memory, the process model and configuration, and the
 portability layer), on one platform (Linux). The storage engine and the query pipeline sit on top
-of it and are left for later sets (see "Later passes" below).
+of it and are covered by later sets (see "Later passes" below).
 
 Source: `~/Documents/opensource/postgres/postgresql-19.0`, PostgreSQL 19.0 release tarball (no git
 history). All paths below are relative to that directory.
@@ -46,11 +46,11 @@ not the left-out code.
 ## Later passes
 
 Each later pass is a set of its own, extracted from its own files alone. Its scope file
-says which pass it is, and its rule IDs have a prefix of their own (`PGSTORE-` for pass 2, `PGQUERY-` for pass 3)
+says which pass it is, and its rule IDs have a prefix of their own (`PGSTORE-` for pass 2, `PGQUERY-` for pass 3, `PGCLIENT-` for pass 4)
 so the sets can sit side by side.
 
 | Pass | Covers | Size (code) |
 |---|---|---|
 | 2 storage and transactions, done as [postgres-storage](../postgres-storage/SCOPE.md) | `storage/buffer`, `storage/smgr`, `storage/file`, `storage/page`, `storage/aio`, `access/transam`, `access/heap`, `access/nbtree`, `access/common` | ~70,000 |
 | 3 query pipeline, done as [postgres-query](../postgres-query/SCOPE.md) | `parser/`, `rewrite/`, `executor/`, `tcop/pquery.c` and `utility.c`, with `optimizer/` and `commands/` sampled | ~80,000 read in full, the rest sampled |
-| 4 client | `src/interfaces/libpq`, `src/bin/psql`, `src/fe_utils`, `src/common` | ~71,000 |
+| 4 client, done as [postgres-client](../postgres-client/SCOPE.md) | `src/interfaces/libpq`, `src/bin/psql`, `src/fe_utils`, `src/common` | ~71,000 |
