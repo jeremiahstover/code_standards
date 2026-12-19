@@ -26,7 +26,8 @@ separate step, done afterwards.
 | musl | [done](standards/musl/STANDARDS.md): 148 rules (67 core, 81 local) |
 | sqlite | [done](standards/sqlite/STANDARDS.md): 137 rules (100 core, 37 local) |
 | curl | [done](standards/curl/STANDARDS.md): 120 rules (77 core, 43 local); libcurl's HTTP(S) path on Linux with OpenSSL |
-| redis, nginx, SDL, postgres | not started |
+| nginx | [done](standards/nginx/STANDARDS.md): 126 rules (98 core, 28 local); the core (runtime, events, Unix layer, HTTP framework) on Linux |
+| redis, SDL, postgres | not started |
 
 ## Scope
 
