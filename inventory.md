@@ -57,5 +57,6 @@ without tests, vendored libraries, examples or build tooling.
 - **SDL** is mostly platform backends (`video/` alone is 209K). Its standards come from a chosen
   core of about 63K lines of source plus the matching public headers, with audio as the one sample
   of its driver model; `standards/sdl/SCOPE.md` sets it out.
-- **postgres** is about ten times Lua's size and more. Its standards need a chosen set of subsystems
-  inside `backend/`, not an attempt to cover all of it.
+- **postgres** is about ten times Lua's size and more. Its first set covers a chosen core, the
+  runtime infrastructure (about 64K lines of code), and `standards/postgres/SCOPE.md` lists later
+  passes for storage and transactions, the query pipeline and the client side.

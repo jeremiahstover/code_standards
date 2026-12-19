@@ -29,7 +29,7 @@ separate step, done afterwards.
 | nginx | [done](standards/nginx/STANDARDS.md): 126 rules (98 core, 28 local); the core (runtime, events, Unix layer, HTTP framework) on Linux |
 | redis | [done](standards/redis/STANDARDS.md): 154 rules (107 core, 47 local); the server core (event loop, clients, data structures and types, keyspace, persistence, replication) on Linux |
 | SDL | [done](standards/sdl/STANDARDS.md): 161 rules (83 core, 78 local); a chosen core (foundation, public headers, stdlib, threads and time, events, I/O and audio) on Linux, set out in [SCOPE.md](standards/sdl/SCOPE.md) |
-| postgres | not started |
+| postgres | [done](standards/postgres/STANDARDS.md): 157 rules (86 core, 71 local); the server's runtime infrastructure (memory and errors, data structures, function manager and caches, locks and shared memory, processes and configuration, portability) on Linux, set out in [SCOPE.md](standards/postgres/SCOPE.md), which also lists later passes |
 
 ## Scope
 
