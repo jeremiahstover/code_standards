@@ -27,7 +27,8 @@ separate step, done afterwards.
 | sqlite | [done](standards/sqlite/STANDARDS.md): 137 rules (100 core, 37 local) |
 | curl | [done](standards/curl/STANDARDS.md): 120 rules (77 core, 43 local); libcurl's HTTP(S) path on Linux with OpenSSL |
 | nginx | [done](standards/nginx/STANDARDS.md): 126 rules (98 core, 28 local); the core (runtime, events, Unix layer, HTTP framework) on Linux |
-| redis, SDL, postgres | not started |
+| redis | [done](standards/redis/STANDARDS.md): 154 rules (107 core, 47 local); the server core (event loop, clients, data structures and types, keyspace, persistence, replication) on Linux |
+| SDL, postgres | not started |
 
 ## Scope
 
