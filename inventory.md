@@ -58,6 +58,7 @@ without tests, vendored libraries, examples or build tooling.
   core of about 63K lines of source plus the matching public headers, with audio as the one sample
   of its driver model; `standards/sdl/SCOPE.md` sets it out.
 - **postgres** is about ten times Lua's size and more, so it is covered in passes of about 64K
-  lines of code each. The first set covers the runtime infrastructure and the second
-  (`standards/postgres-storage/`) the storage engine and transactions; `standards/postgres/SCOPE.md`
-  lists the remaining passes, the query pipeline and the client side.
+  lines of code each. The first set covers the runtime infrastructure, the second
+  (`standards/postgres-storage/`) the storage engine and transactions, and the third
+  (`standards/postgres-query/`) the query pipeline; `standards/postgres/SCOPE.md` lists the
+  remaining pass, the client side.
