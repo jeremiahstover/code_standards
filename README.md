@@ -168,8 +168,7 @@ whether each rule is the best reading of its codebase.
 ### Corrections
 
 Some of the 1,594 rules will be wrong or overstated. If you find one, please open an issue with the
-rule ID, what is wrong, and the `file:line` that shows it. Corrections from people who work on
-these projects are especially welcome.
+rule ID, what is wrong, and the `file:line` that shows it.
 
 ### Adding a codebase
 
