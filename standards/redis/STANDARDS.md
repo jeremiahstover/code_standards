@@ -2212,8 +2212,6 @@ for every byte, and keep the dataset consistent across replicas, the AOF and res
 - **Basis:** both
 - **Transfer:** any language
 
-# redis merged rules: TYP, MAC, PRT, LIM
-
 Evidence paths are relative to the redis checkout at 41eb2cb37. Every reference below was opened
 and checked at that commit.
 
@@ -2771,8 +2769,6 @@ and checked at that commit.
 - **Strength:** local
 - **Basis:** both
 - **Transfer:** C-family
-
-# redis merged rules: ERR, MEM, INV
 
 Source: /home/jeremiah/Documents/opensource/redis at 41eb2cb37. Every `file:line` below was opened and
 checked at that commit.
