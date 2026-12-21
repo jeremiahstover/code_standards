@@ -150,6 +150,8 @@ the matrix is therefore something found afterwards, not something built in. Ever
 reference was opened in the source and confirmed while its set was merged. The analysis reads the
 source at one fixed version; git history is out of scope.
 
+The practices are the work of the eight projects' authors, credited in [CREDITS.md](CREDITS.md).
+
 ### Adding a codebase
 
 1. Record its size, version and core folders in [inventory.md](inventory.md).
@@ -158,7 +160,8 @@ source at one fixed version; git history is out of scope.
    `SCOPE.md`.
 3. Add a column to [comparisons/matrix.md](comparisons/matrix.md), working from the finished set
    only.
-4. Update this README: the counts, the table of sets, and the principles all codebases hold.
+4. Add the project's copyright and licence to [CREDITS.md](CREDITS.md).
+5. Update this README: the counts, the table of sets, and the principles all codebases hold.
 
 ## Layout
 
@@ -170,3 +173,16 @@ source at one fixed version; git history is out of scope.
 | `comparisons/*.md` (others) | Prose comparisons of Lua, musl and SQLite, which found the matrix's first rows |
 | `method/` | The extraction procedure and the rule format |
 | `inventory.md` | Each codebase's size, the version analysed, and what counts as its core |
+| `CREDITS.md` | The eight projects, their copyright and licences, and who owns the quoted material |
+| `LICENSE` | The full text of CC BY-SA 4.0 |
+
+## Licence
+
+Copyright (c) 2026 Jeremiah Stover. Licensed under
+[Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
+(CC BY-SA 4.0). You may share and adapt this work, commercially too, if you give credit, link to
+the licence, say what you changed, and share any adapted version under the same licence. The full
+text is in [LICENSE](LICENSE).
+
+The licence covers only what was written for this repository. The short passages quoted from the
+eight projects as evidence stay under their own terms, listed in [CREDITS.md](CREDITS.md).
