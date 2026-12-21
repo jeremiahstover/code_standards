@@ -1,7 +1,6 @@
 # Inventory
 
-Sizes come from `scc` 4.1.0 and count code lines only, without blanks or comments. All
-checkouts are in `~/Documents/opensource/`.
+Sizes come from `scc` 4.1.0 and count code lines only, without blanks or comments.
 
 ## Versions analysed
 

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Codebase | SQLite (`~/Documents/opensource/sqlite`) |
+| Codebase | SQLite ([source](https://github.com/sqlite/sqlite)) |
 | Version | 3.56.0 development trunk |
 | Commit | `fcd110ab6105` (2026-12-19), from the GitHub mirror of the Fossil repository |
 | Extracted | 2026-12-19 |

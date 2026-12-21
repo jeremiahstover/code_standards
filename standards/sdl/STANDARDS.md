@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Codebase | SDL 3 (`~/Documents/opensource/SDL`) |
+| Codebase | SDL 3 ([source](https://github.com/libsdl-org/SDL)) |
 | Version | 3.5.2 (development, after release 3.4.0) |
 | Commit | `40c03e4a9` (2026-12-18) |
 | Extracted | 2026-12-19 |

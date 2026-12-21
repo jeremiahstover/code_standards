@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Codebase | nginx (`~/Documents/opensource/nginx`) |
+| Codebase | nginx ([source](https://github.com/nginx/nginx)) |
 | Version | 1.31.12 (development) |
 | Commit | `b4cf1d277` (2026-12-17) |
 | Extracted | 2026-12-19 |

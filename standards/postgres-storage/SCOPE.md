@@ -6,8 +6,8 @@ and recovered, how transactions decide what each one sees, and the two main acce
 on them (the heap and the B-tree), on one platform (Linux). It is extracted from its own files
 alone and does not draw on the first postgres set. Its rule IDs start `PGSTORE-`.
 
-Source: `~/Documents/opensource/postgres/postgresql-19.0`, PostgreSQL 19.0 release tarball (no git
-history). All paths below are relative to that directory; backend paths are under `src/backend/`,
+Source: the [PostgreSQL](https://www.postgresql.org/) 19.0 release tarball (no git history). All paths
+below are relative to its root; backend paths are under `src/backend/`,
 with their headers under `src/include/`.
 
 ## What is in

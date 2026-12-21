@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Codebase | musl libc (`~/Documents/opensource/musl`) |
+| Codebase | musl libc ([source](https://musl.libc.org/)) |
 | Version | 1.2.6 |
 | Commit | none: release tarball without git history |
 | Extracted | 2026-12-19 |

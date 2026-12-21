@@ -4,7 +4,7 @@ SDL 3 is about 700,000 lines of C (plus Objective-C and C++ for other platforms)
 platform backends and large subsystems. This set covers a deliberately small core: the part of
 SDL that every program uses and that shows how the library is built, on one platform (Linux).
 
-Source: `~/Documents/opensource/SDL`, SDL 3.5.2 (development), commit `40c03e4a9` (2026-12-18).
+Source: [SDL](https://github.com/libsdl-org/SDL) 3.5.2 (development), commit `40c03e4a9` (2026-12-18).
 
 ## What is in
 

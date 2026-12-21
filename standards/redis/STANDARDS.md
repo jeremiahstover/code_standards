@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Codebase | redis (`~/Documents/opensource/redis`) |
+| Codebase | redis ([source](https://github.com/redis/redis)) |
 | Version | `unstable` branch (`src/version.h` reads 255.255.255, the development placeholder) |
 | Commit | `41eb2cb37` (2026-12-18) |
 | Extracted | 2026-12-19 |

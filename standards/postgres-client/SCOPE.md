@@ -6,8 +6,8 @@ encryption), the psql interactive terminal, and the frontend utility code they s
 platform (Linux, with OpenSSL). It is extracted from its own files alone and does not draw on the
 other postgres sets. Its rule IDs start `PGCLIENT-`.
 
-Source: `~/Documents/opensource/postgres/postgresql-19.0`, PostgreSQL 19.0 release tarball (no git
-history). All paths below are relative to that directory and under `src/` unless stated.
+Source: the [PostgreSQL](https://www.postgresql.org/) 19.0 release tarball (no git history). All paths
+below are relative to its root and under `src/` unless stated.
 
 ## What is in
 

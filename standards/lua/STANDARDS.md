@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Codebase | Lua, the reference interpreter (`~/Documents/opensource/lua`) |
+| Codebase | Lua, the reference interpreter ([source](https://github.com/lua/lua)) |
 | Version | 5.5.1+ (tag `v5.5.1` plus later commits) |
 | Commit | `febad3d25596` (2026-12-16) |
 | Extracted | 2026-12-19 |

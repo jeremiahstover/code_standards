@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Codebase | PostgreSQL (`~/Documents/opensource/postgres/postgresql-19.0`) |
+| Codebase | PostgreSQL ([source](https://www.postgresql.org/)) |
 | Version | 19.0 (release tarball) |
 | Commit | n/a (tarball, no git history) |
 | Extracted | 2026-12-19 |

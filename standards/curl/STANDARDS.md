@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Codebase | curl, the libcurl library (`~/Documents/opensource/curl`) |
+| Codebase | curl, the libcurl library ([source](https://github.com/curl/curl)) |
 | Version | 8.24.1-DEV (development master) |
 | Commit | `d8e5ae3e7859` (2026-12-18) |
 | Extracted | 2026-12-19 |

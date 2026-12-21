@@ -7,8 +7,8 @@ and catalog caches, locks and shared memory, the process model and configuration
 portability layer), on one platform (Linux). The storage engine and the query pipeline sit on top
 of it and are covered by later sets (see "Later passes" below).
 
-Source: `~/Documents/opensource/postgres/postgresql-19.0`, PostgreSQL 19.0 release tarball (no git
-history). All paths below are relative to that directory.
+Source: the [PostgreSQL](https://www.postgresql.org/) 19.0 release tarball (no git history). All paths
+below are relative to its root.
 
 ## What is in
 
