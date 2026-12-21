@@ -1,40 +1,172 @@
 # code_standards
 
-Coding standards extracted from mature C codebases with strong reputations, for use when
-auditing other projects and making recommendations to them.
+A reference for auditing code. It holds 1,594 checkable rules extracted from eight mature C
+codebases with strong reputations: Lua, musl, SQLite, curl, nginx, redis, SDL and postgres.
 
-Each codebase produces **one standards set of its own**. A set is extracted from its codebase
-alone and never draws on another codebase or another set. Any comparison across codebases is a
-separate step, done afterwards.
+Use it to hold another project up against practice that has already proven itself, and to make
+recommendations that come with a reason, real source to point at, and a way to check compliance.
+The project being audited doesn't have to be in C: 986 of the rules are marked as carrying over to
+any language, PHP and Python included.
+
+These are other projects' standards, not house rules. A rule here is a candidate to recommend, and
+each one says when it should not be applied.
+
+## Where to start
+
+| You want to | Go to |
+|---|---|
+| Audit a project | [Running an audit](#running-an-audit) |
+| Know what the best codebases agree on | [comparisons/matrix.md](comparisons/matrix.md), and the [short list](#what-all-eight-agree-on) below |
+| Settle a design question, such as how errors should travel | "Choices that differ" in [the matrix](comparisons/matrix.md#choices-that-differ) |
+| See how one codebase does things | "Character of the codebase" at the top of [its set](#the-sets) |
+| Look up a single concern across every set | [Finding rules](#finding-rules) |
+| Add a codebase | [Adding a codebase](#adding-a-codebase) |
+
+## Running an audit
+
+1. **Choose the sets.** Pick the one or two whose codebase is shaped most like the target, using
+   [the table below](#the-sets). For a broad check with no obvious match, start from the matrix.
+2. **Read the set's opening.** "Character of the codebase" explains what its rules serve. "Using
+   this set in an audit" says which rules only work together and what the set doesn't cover.
+3. **Shortlist from the rule index.** Each set opens with a one-line index of its rules. Take the
+   core rules first, and local ones only where the target has a matching part.
+4. **Filter each rule.** Drop it if **Transfer** excludes the target's language, or if **Applies
+   when** and **Don't apply when** rule it out.
+5. **Run the check.** **Check** says what to look for and what a violation looks like.
+6. **Write the recommendation.** Cite the rule ID, the place in the target, and the **Rationale**.
+   The matrix shows how many of the eight hold the same principle, which helps rank findings.
+
+To hand the job to an AI assistant, fill in the brackets:
+
+```text
+Audit [target path] against [standards/sqlite/STANDARDS.md] in ~/Documents/source/code_standards.
+Concerns: [ERR, LIM]. Read the set's "Character" and "Using this set in an audit" sections first.
+Skip any rule its Transfer, Applies when or Don't apply when excludes. For each finding give the
+rule ID, the file:line in the target, what the rule's Check found, and the recommended change.
+Report only; don't edit the target.
+```
+
+## Reading a rule
+
+Every rule has the same fields. This is SQLITE-LIM-002, abridged:
+
+> **SQLITE-LIM-002: Bound every quantity hostile input can grow (length, nesting depth, recursion,
+> object count, ...) and write the attack or stack reason beside the limit.**
+>
+> - **Rationale:** defence in depth against stack exhaustion, integer overflow and denial of
+>   service. The comment keeps the limit from being "simplified away".
+> - **Evidence:** `src/prepare.c:917-930`: recursion limit enforced at prepare. *(and others)*
+> - **Check:** for each recursive descent, growth loop and allocation sized by input, find an
+>   explicit limit check before the work and a comment naming the threat.
+> - **Applies when:** the code parses or executes externally supplied data or programs.
+> - **Don't apply when:** inputs are generated internally and bounded by construction.
+> - **Strength:** core · **Basis:** both · **Transfer:** any language
+
+| Field | Values |
+|---|---|
+| Strength | `core`: evidence from at least three areas of the codebase. `local`: belongs to one area |
+| Basis | `stated` in the project's comments or docs, `practised` in its code, or `both` |
+| Transfer | `any language`, `C-family` or `C-specific` |
+
+Evidence paths are relative to that codebase's source root, at the version in
+[inventory.md](inventory.md).
+
+## The sets
+
+"Any language" counts the rules that carry over to targets outside C.
+
+| Set | Look here when the target is | Rules | Core | Any language |
+|---|---|---:|---:|---:|
+| [lua](standards/lua/STANDARDS.md) | an interpreter, or a small library embedded in a host program | 144 | 65 | 83 |
+| [musl](standards/musl/STANDARDS.md) | a library of small independent functions, or an implementation of a published standard | 148 | 67 | 74 |
+| [sqlite](standards/sqlite/STANDARDS.md) | an embedded engine, a file format, or anything that needs exhaustive testing | 137 | 100 | 84 |
+| [curl](standards/curl/STANDARDS.md) | a network client, or a library with a frozen public API and many build options | 120 | 77 | 70 |
+| [nginx](standards/nginx/STANDARDS.md) | an event-driven server built from modules | 126 | 98 | 73 |
+| [redis](standards/redis/STANDARDS.md) | an in-memory data server with an event loop, persistence or replication | 154 | 107 | 99 |
+| [sdl](standards/sdl/STANDARDS.md) | a portability layer: one stable API over many platform backends | 161 | 83 | 101 |
+| [postgres](standards/postgres/STANDARDS.md) | server infrastructure: memory regions, shared memory, locks, processes, configuration | 157 | 86 | 85 |
+| [postgres-storage](standards/postgres-storage/STANDARDS.md) | a storage engine: pages, write-ahead log, transactions, indexes | 150 | 98 | 113 |
+| [postgres-query](standards/postgres-query/STANDARDS.md) | a parser, planner or executor pipeline | 145 | 78 | 101 |
+| [postgres-client](standards/postgres-client/STANDARDS.md) | a protocol client, or a command-line tool | 152 | 69 | 103 |
+
+Coverage is partial where a codebase is large, so silence on a subject may only mean that part
+wasn't read. curl covers libcurl's HTTP(S) path; nginx and redis cover their cores; all but
+Lua, musl and SQLite were read for Linux. SDL and the four postgres sets state their limits in a
+`SCOPE.md` beside the set.
+
+## Finding rules
+
+Rules are named `<CODEBASE>-<CONCERN>-<NNN>`, as in `LUA-ERR-003`. The postgres sets use the
+prefixes `PG`, `PGSTORE`, `PGQUERY` and `PGCLIENT`. Every set uses the same fifteen concerns:
+
+| | | |
+|---|---|---|
+| `MOD` module structure | `TYP` types and data layout | `STA` state and reentrancy |
+| `NAM` naming | `MAC` macros and preprocessor | `LIM` limits and input validation |
+| `API` interface design | `PRT` portability and configuration | `PRF` performance idioms |
+| `ERR` error handling | `INV` invariants and assertions | `DOC` comments and documentation |
+| `MEM` memory and ownership | `CTL` function shape and control flow | `TST` testing and debug support |
+
+List every set's core rules for one concern:
+
+```bash
+rg --no-heading -N '^\| [A-Z]+-ERR-\d+ .*\| core \|$' standards
+```
+
+Print one rule in full:
+
+```bash
+awk '/^#/{p=0} /^### SQLITE-LIM-002:/{p=1} p' standards/sqlite/STANDARDS.md
+```
+
+## What all eight agree on
+
+The matrix traces 86 principles across the codebases. These 14 are held by all eight, which makes
+them the strongest starting point for any audit:
+
+| # | Principle |
+|---|---|
+| P03 | A failed operation leaves the structure as it was |
+| P05 | Overflow is ruled out before the arithmetic, by a guard that cannot overflow |
+| P07 | Every limit is named, fits its type, and says why |
+| P08 | Data from outside the program is hostile and checked at every read |
+| P11 | Platform differences arrive as capabilities with defaults; generic code never asks where it runs |
+| P12 | Removing a feature leaves its call sites unchanged |
+| P14 | Visibility is declared, and names show their layer |
+| P15 | A fixed suffix states a variant's contract |
+| P16 | Behaviour lives in one implementation; variants are thin wrappers |
+| P19 | An object and everything with its lifetime are one allocation |
+| P21 | Mutable state has one known home |
+| P22 | No lock is held across a call into foreign code, and re-entry is guarded |
+| P27 | Contracts are checked at compile time where possible |
+| P29 | Unusual code cites its cause beside it |
+
+Each matrix row names the rules behind it, so a principle leads straight to its evidence and checks.
+
+## How the rules were made
+
+Each set comes from its codebase alone, never from another codebase or another set. Agreement in
+the matrix is therefore something found afterwards, not something built in. Every evidence
+reference was opened in the source and confirmed while its set was merged. The analysis reads the
+source at one fixed version; git history is out of scope.
+
+### Adding a codebase
+
+1. Record its size, version and core folders in [inventory.md](inventory.md).
+2. Extract the set by [method/extraction.md](method/extraction.md), in the format of
+   [method/rule-schema.md](method/rule-schema.md). If only part of the codebase is covered, add a
+   `SCOPE.md`.
+3. Add a column to [comparisons/matrix.md](comparisons/matrix.md), working from the finished set
+   only.
+4. Update this README: the counts, the table of sets, and the principles all codebases hold.
 
 ## Layout
 
 | Path | Holds |
 |---|---|
+| `standards/<set>/STANDARDS.md` | The rules, one set per codebase (four for postgres) |
+| `standards/<set>/SCOPE.md` | What a partial set covers and leaves out |
+| `comparisons/matrix.md` | Principles against codebases, and the choices where they differ |
+| `comparisons/*.md` (others) | Prose comparisons of Lua, musl and SQLite, which found the matrix's first rows |
+| `method/` | The extraction procedure and the rule format |
 | `inventory.md` | Each codebase's size, the version analysed, and what counts as its core |
-| `method/rule-schema.md` | The rule format and the fixed list of concerns every set uses |
-| `method/extraction.md` | The extraction procedure, the same for every codebase |
-| `standards/<codebase>/STANDARDS.md` | That codebase's standards set |
-| `comparisons/matrix.md` | Principles against codebases: each new set is compared by adding a column here |
-| `comparisons/*.md` | Prose comparisons of Lua, musl and SQLite, which found the matrix's first rows |
-
-## Status
-
-| Codebase | Standards set |
-|---|---|
-| lua | [done](standards/lua/STANDARDS.md): 144 rules (65 core, 79 local) |
-| musl | [done](standards/musl/STANDARDS.md): 148 rules (67 core, 81 local) |
-| sqlite | [done](standards/sqlite/STANDARDS.md): 137 rules (100 core, 37 local) |
-| curl | [done](standards/curl/STANDARDS.md): 120 rules (77 core, 43 local); libcurl's HTTP(S) path on Linux with OpenSSL |
-| nginx | [done](standards/nginx/STANDARDS.md): 126 rules (98 core, 28 local); the core (runtime, events, Unix layer, HTTP framework) on Linux |
-| redis | [done](standards/redis/STANDARDS.md): 154 rules (107 core, 47 local); the server core (event loop, clients, data structures and types, keyspace, persistence, replication) on Linux |
-| SDL | [done](standards/sdl/STANDARDS.md): 161 rules (83 core, 78 local); a chosen core (foundation, public headers, stdlib, threads and time, events, I/O and audio) on Linux, set out in [SCOPE.md](standards/sdl/SCOPE.md) |
-| postgres | [done](standards/postgres/STANDARDS.md): 157 rules (86 core, 71 local); the server's runtime infrastructure (memory and errors, data structures, function manager and caches, locks and shared memory, processes and configuration, portability) on Linux, set out in [SCOPE.md](standards/postgres/SCOPE.md), which also lists later passes |
-| postgres storage | [done](standards/postgres-storage/STANDARDS.md): 150 rules (98 core, 52 local); the storage engine and transactions (buffers and pages, files and async I/O, the write-ahead log, transactions, the heap, the B-tree, the access-method interfaces) on Linux, set out in [SCOPE.md](standards/postgres-storage/SCOPE.md) |
-| postgres query | [done](standards/postgres-query/STANDARDS.md): 145 rules (78 core, 67 local); the query pipeline (parser and analysis, rewriter, executor framework, expression evaluation, executor nodes, planner, portals and utility dispatch) on Linux, set out in [SCOPE.md](standards/postgres-query/SCOPE.md) |
-| postgres client | [done](standards/postgres-client/STANDARDS.md): 152 rules (69 core, 83 local); the client side (libpq connections, protocol, authentication and TLS; psql; the shared frontend utilities) on Linux, set out in [SCOPE.md](standards/postgres-client/SCOPE.md) |
-
-## Scope
-
-The analysis reads the source code as it stands at the version listed in `inventory.md`. Git
-history is out of scope for now.
