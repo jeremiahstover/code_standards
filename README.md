@@ -11,6 +11,12 @@ any language, PHP and Python included.
 These are other projects' standards, not house rules. A rule here is a candidate to recommend, and
 each one says when it should not be applied.
 
+## Why this exists
+
+I read code to learn from others' experience, but I never managed to make time to read as much or
+as broadly as I wanted to. This project seeks to extract some of the hard-won wisdom, so I can gain
+some of the benefit of their experience without spending the rest of my life reading others' code.
+
 ## Where to start
 
 | You want to | Go to |
@@ -39,7 +45,7 @@ each one says when it should not be applied.
 To hand the job to an AI assistant, fill in the brackets:
 
 ```text
-Audit [target path] against [standards/sqlite/STANDARDS.md] in ~/Documents/source/code_standards.
+Audit [target path] against [path to this repository]/[standards/sqlite/STANDARDS.md].
 Concerns: [ERR, LIM]. Read the set's "Character" and "Using this set in an audit" sections first.
 Skip any rule its Transfer, Applies when or Don't apply when excludes. For each finding give the
 rule ID, the file:line in the target, what the rule's Check found, and the recommended change.
@@ -151,6 +157,19 @@ reference was opened in the source and confirmed while its set was merged. The a
 source at one fixed version; git history is out of scope.
 
 The practices are the work of the eight projects' authors, credited in [CREDITS.md](CREDITS.md).
+
+**AI did the reading and writing.** The rules, comparisons and documentation were written by Claude,
+Anthropic's AI model, directed by Jeremiah Stover and working to the procedure in
+[method/extraction.md](method/extraction.md). The checking described above was done by AI too. In a
+later check, 50 rules were drawn at random and one evidence reference from each was compared with
+the source. All 50 pointed at the code or comment they describe. That tests the references, not
+whether each rule is the best reading of its codebase.
+
+### Corrections
+
+Some of the 1,594 rules will be wrong or overstated. If you find one, please open an issue with the
+rule ID, what is wrong, and the `file:line` that shows it. Corrections from people who work on
+these projects are especially welcome.
 
 ### Adding a codebase
 
