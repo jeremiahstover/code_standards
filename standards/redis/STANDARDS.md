@@ -2212,9 +2212,6 @@ for every byte, and keep the dataset consistent across replicas, the AOF and res
 - **Basis:** both
 - **Transfer:** any language
 
-Evidence paths are relative to the redis checkout at 41eb2cb37. Every reference below was opened
-and checked at that commit.
-
 ## CTL: Function shape and control flow
 
 ### REDIS-CTL-001: Open functions with guard clauses that return early for the no-op, trivial and invalid cases, cheapest first, so the main body runs unindented and can assume real work; the comment often says so ("return ASAP", "Nothing to do").
@@ -2769,9 +2766,6 @@ and checked at that commit.
 - **Strength:** local
 - **Basis:** both
 - **Transfer:** C-family
-
-Source: /home/jeremiah/Documents/opensource/redis at 41eb2cb37. Every `file:line` below was opened and
-checked at that commit.
 
 ## LIM: Limits and input validation
 
